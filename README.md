@@ -2,7 +2,7 @@
 
 No programming language starts from nothing. Python took its indentation-based blocks from ABC, R its closures and lexical scoping from Scheme, and JavaScript its prototype-based objects from Self. This project traces those borrowings as an interactive directed graph on a timeline: 90 languages as nodes, from Fortran (1957) to Zig (2016), and 218 documented influences as arrows between them. It is written for data scientists, so it includes the statistics, data and BI languages that general histories often skip.
 
-**[Open the map](https://nomoteticus.github.io/programming-language-lineage/)** · [Data](data/) · [Method note](docs/method.md)
+**[Open the map](https://nomoteticus.github.io/programming-language-lineage/)** · **[Read the network analysis](https://nomoteticus.github.io/programming-language-lineage/network-analysis.html)** · [Data](data/) · [Method note](docs/method.md)
 
 [![The map around C++: its direct ancestors in brown, the languages it influenced in green, and its card on the right](docs/screenshot.png)](https://nomoteticus.github.io/programming-language-lineage/)
 
@@ -12,7 +12,7 @@ You can use it to:
 
 - **Look up one language:** who made it and where, what influenced it, how widely it is used and for what, and where it may be heading.
 - **See how languages shaped each other:** follow an idea from the language that introduced it to the ones that took it up.
-- **Analyze the network:** the links are published as data, so you can measure which languages are most central, how far each one's influence reaches, and which ones connect otherwise separate families.
+- **Analyze the network:** the links are published as data, so you can measure which languages are most central, how far each one's influence reaches, and which ones connect otherwise separate families. The [network analysis](https://nomoteticus.github.io/programming-language-lineage/network-analysis.html) in this repository does that.
 
 ## Features
 
@@ -28,6 +28,18 @@ You can use it to:
 - **Open data.** The languages, the links and the evidence for every link are published as CSV files in [`data/`](data/).
 
 The [method note](docs/method.md) gives the full design: what counts as a node and a link, the health and outlook rules, the limitations, and the complete link table with sources.
+
+## Network analysis
+
+The links are also analyzed as a network: **[Who shaped whom? The influence network of programming languages](https://nomoteticus.github.io/programming-language-lineage/network-analysis.html)**. The page is a notebook rendered without its code; the notebook itself is [`notebooks/network-analysis.ipynb`](notebooks/network-analysis.ipynb). It asks seven questions of the 90 languages and 218 links, and it tests every answer against other ways of drawing the network and against errors in the record. Its main findings:
+
+- **Fortran, LISP and ALGOL 60 are the most influential languages.** LISP has the most direct heirs (12, with C); Fortran and ALGOL 60 reach the most languages through chains of descendants (62 and 60). Every other language is matched or beaten by one of the three at every chain length, so the result holds however influence is measured. Fortran's place among them rests on its link to ALGOL 60.
+- **The backbone runs from Fortran to Java:** Fortran → ALGOL 60 → CPL → BCPL → B → C → C++ → Java, which then fans out to C#, Scala, Kotlin and Dart.
+- **Python is the synthesizer.** It has ten recorded sources from six of the nine families and seven heirs in six. Rust and Julia borrow as widely but have passed on almost nothing so far. Python's borrowings are mostly single features, so the pattern shows in the full record and not among the strong links.
+- **Weak links cross families, but they are not bridges.** They mostly join languages that already share a source.
+- **Languages borrow from the recent past.** The most likely source is 6 to 15 years old, and the oldest languages keep their reach through their descendants.
+
+The analysis follows influence in time order, compares positions before choosing an index, and states which results are robust and which are not. Like the map, it was built with Claude from my prompts; two AI reviews of the version 2 analysis shaped its design.
 
 ## Background and disclosure
 
@@ -52,6 +64,8 @@ Version 1 is kept in this repository under the tag [`v1-pre-review`](https://git
 | File | What it is |
 |---|---|
 | [`site/index.html`](site/index.html) | The map, as one stand-alone page. It also works offline, except for the web fonts. |
+| [`site/network-analysis.html`](site/network-analysis.html) | The network analysis as a page for reading ([open it](https://nomoteticus.github.io/programming-language-lineage/network-analysis.html)). |
+| [`notebooks/network-analysis.ipynb`](notebooks/network-analysis.ipynb) | The same analysis as a notebook, with the code and its results; [`notebooks/build/`](notebooks/build/) holds the files it is generated from, and `requirements.txt` the packages. |
 | [`data/nodes.csv`](data/nodes.csv) | One row per language: year, family, country, designers, health, outlook, description. |
 | [`data/edges.csv`](data/edges.csv) | One row per link: label, strength, kind, later-version tag and year, the evidence record, and what changed from version 2. |
 | [`data/edges-v2-to-v3.csv`](data/edges-v2-to-v3.csv) | What changed in the links between version 2 and version 3, with the reason. |
@@ -153,6 +167,8 @@ python -X utf8 build.py           # the page           -> ../site/index.html
 ```
 
 `build.py` also prints layout warnings (`NODE OVERLAP`, `EDGE HITS NODE`, `LABEL CLASH`); about a hundred are normal with this many links.
+
+The network analysis has its own short guide in [`notebooks/build/README.md`](notebooks/build/README.md): the notebook is generated from two files of code and text cells, run, and rendered to `site/network-analysis.html`.
 
 ## License
 
